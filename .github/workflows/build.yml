@@ -13,33 +13,33 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
 
-      - name: Setup Java
+      - name: Set up Java
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Setup Flutter
+      - name: Set up Flutter
         uses: subosito/flutter-action@v2
         with:
           channel: 'stable'
           cache: true
 
-      - name: Create Android folder if missing
+      - name: Setup Android project if missing
         run: |
           if [ ! -d "android" ]; then
             flutter create . --project-name gyaan_ai --platforms=android
           fi
 
-      - name: Install packages
+      - name: Get dependencies
         run: flutter pub get
 
-      - name: Build APK
+      - name: Build Release APK
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
         run: flutter build apk --release --dart-define=GEMINI_API_KEY="$GEMINI_API_KEY"
 
-      - name: Upload APK
+      - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
         with:
           name: gyaan-ai-apk
